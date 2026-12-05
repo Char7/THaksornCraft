@@ -14,6 +14,7 @@
 - Correct A4 portrait dimensions (unless requested otherwise) and margins
 - Correct Word styles, complex script font w:cs, and font naming
 - No split Thai words, broken diacritics, unintentional ZWSP in URLs, or invented content
+- No spell/grammar squiggles: settings.xml has hideSpellingErrors + hideGrammaticalErrors and docDefaults rPr has noProof (see SKILL.md); verified in the XML
 - Tables fit within margins; no stray red underlining; captions and figures keep their positions and aspect ratio
 - Fields/TOC/page numbers present as requested; refresh field results when the editor supports it
 - If editing existing Word, confirm the original tables/images/sections/styles remain; do not silently recreate the file

@@ -61,6 +61,14 @@ python scripts/thaksorn.py officecli --workspace "C:\path\to\authorized\job" rep
 
 If OfficeCLI is missing, `status` reports `STANDALONE_ONLY`; new Word/PDF creation and Thai-language editing remain operational via their own backends. Never auto-install OfficeCLI. The optional `inspect --allow-basic-fallback` provides **basic ZIP/text inspection**, not full OfficeCLI validation. Exact text replacement is performed only on a new copy; no in-place mutation. If schema validation fails, report the actual errors; for known bundled-DOCX XML element-order issues, `repair-schema-copy` generates a new copy and revalidates through OfficeCLI when available.
 
+## No spell-check underlines (mandatory for every DOCX)
+
+User rule: finished Word files must never show red/green proofing squiggles under Thai text. Word has no Thai spell-check dictionary, so every Thai word gets flagged. For every DOCX created or edited:
+- In word/settings.xml add `<w:hideSpellingErrors/>` and `<w:hideGrammaticalErrors/>` (schema order: after w:zoom/w:removePersonalInformation group, before w:defaultTabStop; keep the file valid).
+- Add `<w:noProof/>` right after `<w:rFonts>` in the document-default run properties (styles.xml docDefaults rPrDefault rPr). Run-level noProof is optional: inserting it by hand into OfficeCLI runs that carry `<w:b/>` triggered schema errors, so validate after any such edit.
+- Keep `w:lang` Thai (`w:bidi="th-TH"`) so fonts and line breaking are unaffected.
+- Verify by unzipping and grepping for these elements, then run officecli validate. Report if they could not be applied.
+
 ## Safe execution
 
 - Honor user/project workspace boundaries. Keep temporary files and outputs inside the authorized job directory.
